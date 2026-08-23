@@ -5,292 +5,618 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Modern Python Application</title>
+    <title>Venu Gopala Reddy | Python CI/CD</title>
 
     <link rel="stylesheet" href="/static/style.css">
 </head>
 
 <body>
 
-    <!-- Navigation -->
+<!-- ================= HEADER ================= -->
 
-    <nav class="navbar">
+<header class="header">
 
-        <div class="logo">
-            🐍 Python App
+    <div class="profile">
+
+        <div class="avatar">
+            VG
         </div>
 
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/docs">API Docs</a>
-            <a href="/health">Health</a>
-            <a href="/api/info">API Info</a>
+        <div>
+            <h2>Venu Gopala Reddy Eppala</h2>
+
+            <p>
+                Python CI/CD with GitHub Actions & Kubernetes
+            </p>
         </div>
 
-        <div class="status">
-            <span class="status-dot"></span>
-            Pipeline: SUCCESS
-        </div>
+    </div>
+
+
+    <nav>
+
+        <a class="active" href="/">
+            🏠 Home
+        </a>
+
+        <a href="#project">
+            📁 Project
+        </a>
+
+        <a href="#pipeline">
+            🔀 Pipeline
+        </a>
+
+        <a href="#technologies">
+            &lt;/&gt; Technologies
+        </a>
+
+        <a href="#contact">
+            ✉ Contact
+        </a>
 
     </nav>
 
 
-    <!-- Hero Section -->
+    <div class="pipeline-success">
 
-    <section class="hero">
+        <span>✓</span>
 
-        <div class="hero-content">
+        Pipeline:
+        <strong>SUCCESS</strong>
 
-            <p class="subtitle">
-                MODERN • AUTOMATED • DEPLOYED
-            </p>
+    </div>
 
-            <h1>
-                Modern
-                <span>Python</span>
-                Application
-            </h1>
+</header>
 
-            <h2>
-                FastAPI CI/CD with GitHub Actions
-                and Kubernetes
-            </h2>
 
-            <p class="description">
-                A modern Python application built with FastAPI,
-                containerized using Docker and deployed using
-                a CI/CD pipeline.
-            </p>
+<!-- ================= HERO ================= -->
 
-            <div class="buttons">
+<section class="hero">
 
-                <a href="/docs" class="primary-btn">
-                    🚀 View API Docs
-                </a>
+    <div class="hero-left">
 
-                <a href="/health" class="secondary-btn">
-                    ❤️ Health Check
-                </a>
+        <p class="small-title">
+            MODERN • AUTOMATED • DEPLOYED
+        </p>
 
-            </div>
+        <h1>
+            Modern
+            <span>Python</span>
+            <br>
+            Application
+        </h1>
+
+        <h2>
+            CI/CD with GitHub Actions
+            and <span>Kubernetes</span>
+        </h2>
+
+        <p class="hero-text">
+
+            Learn how GitHub Actions automates the
+            build, test, Docker image creation and
+            deployment of a Python FastAPI application
+            to Kubernetes.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#pipeline" class="start-btn">
+                🚀 Start Learning
+            </a>
+
+            <a href="https://github.com/" class="github-btn">
+                ◉ View on GitHub
+            </a>
 
         </div>
 
+    </div>
 
-        <div class="hero-icon">
+
+    <div class="hero-python">
+
+        <div class="python-logo">
             🐍
         </div>
 
-    </section>
+        <div class="fastapi-logo">
+            ⚡ FastAPI
+        </div>
+
+    </div>
 
 
-    <!-- Workflow -->
+<!-- ================= WORKFLOW ================= -->
 
-    <section class="section">
+    <div class="workflow-box">
 
-        <h2 class="section-title">
-            CI/CD Pipeline Workflow
+        <h2>
+            CI/CD PIPELINE WORKFLOW
         </h2>
 
         <div class="workflow">
 
-            <div class="workflow-item">
-                <div class="icon">👨‍💻</div>
-                <p>Developer</p>
+            <div class="flow-item">
+                <div class="flow-icon purple">👤</div>
+                <b>Developer</b>
             </div>
 
             <span>→</span>
 
-            <div class="workflow-item">
-                <div class="icon">🐙</div>
-                <p>GitHub</p>
+            <div class="flow-item">
+                <div class="flow-icon dark">◉</div>
+                <b>GitHub<br>Repository</b>
             </div>
 
             <span>→</span>
 
-            <div class="workflow-item">
-                <div class="icon">⚙️</div>
-                <p>Actions</p>
+            <div class="flow-item">
+                <div class="flow-icon blue">⚙</div>
+                <b>GitHub<br>Actions</b>
             </div>
 
             <span>→</span>
 
-            <div class="workflow-item">
-                <div class="icon">🔨</div>
-                <p>Build</p>
+            <div class="flow-item">
+                <div class="flow-icon green">⚙</div>
+                <b>Build</b>
             </div>
 
             <span>→</span>
 
-            <div class="workflow-item">
-                <div class="icon">🧪</div>
-                <p>Test</p>
+            <div class="flow-item">
+                <div class="flow-icon orange">✓</div>
+                <b>Test</b>
             </div>
 
             <span>→</span>
 
-            <div class="workflow-item">
-                <div class="icon">🐳</div>
-                <p>Docker</p>
+            <div class="flow-item">
+                <div class="flow-icon red">🐳</div>
+                <b>Docker<br>Image</b>
             </div>
 
             <span>→</span>
 
-            <div class="workflow-item">
-                <div class="icon">☸️</div>
-                <p>Kubernetes</p>
+            <div class="flow-item">
+                <div class="flow-icon violet">☸</div>
+                <b>Kubernetes<br>Deploy</b>
             </div>
 
             <span>→</span>
 
-            <div class="workflow-item">
-                <div class="icon">✅</div>
-                <p>Application</p>
+            <div class="flow-item">
+                <div class="flow-icon success">✓</div>
+                <b>Application<br>Live</b>
             </div>
 
         </div>
 
-    </section>
 
+        <div class="workflow-info">
 
-    <!-- Technology Cards -->
+            ℹ️
 
-    <section class="cards">
-
-        <div class="card">
-
-            <div class="card-icon">
-                ⚡
-            </div>
-
-            <h3>FastAPI</h3>
-
-            <p>
-                Modern, fast and high-performance
-                Python web framework for building APIs.
-            </p>
+            Every code change triggers GitHub Actions which
+            builds, tests, creates Docker image and deploys
+            to Kubernetes ensuring reliable and automated delivery.
 
         </div>
 
+    </div>
 
-        <div class="card">
 
-            <div class="card-icon">
-                🐳
+<!-- ================= COMPARISON ================= -->
+
+    <div class="comparison">
+
+        <h2>GITHUB ACTIONS vs JENKINS</h2>
+
+        <div class="comparison-columns">
+
+            <div>
+
+                <h3>🐙 GitHub Actions</h3>
+
+                <p>🟢 Built-in in GitHub</p>
+                <p>🟢 YAML based workflow</p>
+                <p>🟢 Hosted Runners</p>
+                <p>🟢 Easy setup</p>
+                <p>🟢 Secrets & Variables</p>
+                <p>🟢 Marketplace Actions</p>
+                <p>🟢 Better Integration</p>
+
             </div>
 
-            <h3>Docker</h3>
 
-            <p>
-                Containerized application for
-                consistent development and deployment.
-            </p>
+            <div>
+
+                <h3>🔴 Jenkins</h3>
+
+                <p>🔴 Separate Server</p>
+                <p>🔴 Jenkinsfile</p>
+                <p>🔴 Self Hosted Agents</p>
+                <p>🔴 More Configuration</p>
+                <p>🔴 Credentials</p>
+                <p>🔴 Plugins Ecosystem</p>
+                <p>🔴 Maintenance Overhead</p>
+
+            </div>
 
         </div>
 
+    </div>
 
-        <div class="card">
-
-            <div class="card-icon">
-                ☸️
-            </div>
-
-            <h3>Kubernetes</h3>
-
-            <p>
-                Deploy, scale and manage the application
-                using Kubernetes.
-            </p>
-
-        </div>
+</section>
 
 
-        <div class="card">
+<!-- ================= TASKS ================= -->
 
-            <div class="card-icon">
-                🚀
-            </div>
+<section class="tasks" id="project">
 
-            <h3>GitHub Actions</h3>
+    <!-- TASK 1 -->
 
-            <p>
-                Automate build, test, Docker image creation
-                and deployment.
-            </p>
+    <div class="task purple-card">
+
+        <div class="task-header">
+
+            <span>1</span>
+
+            <h3>
+                Task 1:
+                <br>
+                Understand GitHub Actions
+            </h3>
 
         </div>
 
-    </section>
+        <div class="task-body">
+
+            <ul>
+
+                <li>What is GitHub Actions?</li>
+                <li>Why do we use it?</li>
+                <li>GitHub Actions vs Jenkins</li>
+                <li>Workflows</li>
+                <li>Jobs</li>
+                <li>Steps</li>
+
+            </ul>
+
+            <ul>
+
+                <li>Actions</li>
+                <li>Runners</li>
+                <li>Triggers</li>
+                <li>Secrets</li>
+                <li>Variables</li>
+
+            </ul>
+
+            <div class="learning-icon">
+                💡
+            </div>
+
+        </div>
+
+    </div>
 
 
-    <!-- Project Information -->
+    <!-- TASK 2 -->
 
-    <section class="project">
+    <div class="task blue-card">
+
+        <div class="task-header">
+
+            <span>2</span>
+
+            <h3>
+                Task 2:
+                <br>
+                Create GitHub Actions Workflow
+            </h3>
+
+        </div>
+
+        <div class="task-body">
+
+            <div class="code">
+
+                .github/
+                <br>
+                └── workflows/
+                <br>
+                &nbsp;&nbsp;&nbsp;&nbsp;└── ci-cd.yml
+
+            </div>
+
+            <ol>
+
+                <li>Checkout source code</li>
+                <li>Install dependencies</li>
+                <li>Run tests</li>
+                <li>Build Docker image</li>
+                <li>Push image to registry</li>
+
+            </ol>
+
+        </div>
+
+    </div>
+
+
+    <!-- TASK 3 -->
+
+    <div class="task green-card">
+
+        <div class="task-header">
+
+            <span>3</span>
+
+            <h3>
+                Task 3:
+                <br>
+                Kubernetes Deployment
+            </h3>
+
+        </div>
+
+        <div class="task-body">
+
+            <div class="code">
+
+                k8s/
+                <br>
+                ├── deployment.yaml
+                <br>
+                ├── service.yaml
+                <br>
+                └── ingress.yaml
+
+            </div>
+
+            <h4>Deploy and Verify:</h4>
+
+            <code>
+                kubectl apply -f k8s/
+            </code>
+
+            <code>
+                kubectl get pods
+            </code>
+
+            <code>
+                kubectl get services
+            </code>
+
+            <code>
+                kubectl get ingress
+            </code>
+
+        </div>
+
+    </div>
+
+
+    <!-- TASK 4 -->
+
+    <div class="task orange-card">
+
+        <div class="task-header">
+
+            <span>4</span>
+
+            <h3>
+                Task 4:
+                <br>
+                Connect GitHub Actions with Kubernetes
+            </h3>
+
+        </div>
+
+        <div class="task-body">
+
+            <h3>Pipeline Flow</h3>
+
+            <p>◉ GitHub Push</p>
+            <p>⚙ GitHub Actions</p>
+            <p>🔨 Build</p>
+            <p>🧪 Test</p>
+            <p>🐳 Docker Image</p>
+            <p>☁ Push Image</p>
+            <p>☸ Kubernetes Deployment</p>
+            <p class="green-text">✓ Application Running</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- TASK 5 -->
+
+    <div class="task pink-card">
+
+        <div class="task-header">
+
+            <span>5</span>
+
+            <h3>
+                Task 5:
+                <br>
+                Verify the Deployment
+            </h3>
+
+        </div>
+
+        <div class="task-body">
+
+            <p>✓ Check GitHub Actions workflow</p>
+            <p>✓ Check Docker image</p>
+            <p>✓ Check Kubernetes Pods</p>
+            <p>✓ Check Deployment</p>
+            <p>✓ Check Service</p>
+            <p>✓ Access application and verify</p>
+
+            <div class="success-screen">
+                ✓
+                <br>
+                Application Running
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= COMPLETE PIPELINE ================= -->
+
+<section class="complete-pipeline" id="pipeline">
+
+    <h2>COMPLETE CI/CD PIPELINE</h2>
+
+    <div class="pipeline-flow">
+
+        <div>
+            <span>☁</span>
+            GitHub Push
+        </div>
+
+        <b>→</b>
+
+        <div>
+            <span>◉</span>
+            GitHub Actions
+        </div>
+
+        <b>→</b>
+
+        <div>
+            <span>⚙</span>
+            Build
+        </div>
+
+        <b>→</b>
+
+        <div>
+            <span>✓</span>
+            Test
+        </div>
+
+        <b>→</b>
+
+        <div>
+            <span>🐳</span>
+            Docker Image
+        </div>
+
+        <b>→</b>
+
+        <div>
+            <span>☁</span>
+            Push Image
+        </div>
+
+        <b>→</b>
+
+        <div>
+            <span>☸</span>
+            Kubernetes
+        </div>
+
+        <b>→</b>
+
+        <div>
+            <span>✓</span>
+            Application
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TECHNOLOGIES ================= -->
+
+<section class="technologies" id="technologies">
+
+    <h2>TECH STACK</h2>
+
+    <div class="tech-grid">
+
+        <div>🐍 Python</div>
+        <div>⚡ FastAPI</div>
+        <div>⚙ GitHub Actions</div>
+        <div>🐳 Docker</div>
+        <div>☸ Kubernetes</div>
+        <div>🧪 Pytest</div>
+        <div>📄 YAML</div>
+        <div>🌐 Nginx</div>
+        <div>⎈ Helm</div>
+        <div>🔀 Git</div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer id="contact">
+
+    <div class="footer-profile">
+
+        <div class="avatar">
+            VG
+        </div>
 
         <div>
 
-            <h2>Application Information</h2>
+            <h3>
+                Venu Gopala Reddy Eppala
+            </h3>
 
             <p>
-                This application demonstrates a complete
-                modern DevOps workflow.
+                Aspiring DevOps Engineer | Cloud Enthusiast ☁️
             </p>
 
-        </div>
-
-        <div class="info-grid">
-
-            <div>
-                <strong>Language</strong>
-                <span>Python 3.12</span>
-            </div>
-
-            <div>
-                <strong>Framework</strong>
-                <span>FastAPI</span>
-            </div>
-
-            <div>
-                <strong>Container</strong>
-                <span>Docker</span>
-            </div>
-
-            <div>
-                <strong>CI/CD</strong>
-                <span>GitHub Actions</span>
-            </div>
-
-            <div>
-                <strong>Orchestration</strong>
-                <span>Kubernetes</span>
-            </div>
-
-            <div>
-                <strong>Status</strong>
-                <span class="running">Running ✓</span>
-            </div>
+            <small>
+                Always learning, always building!
+            </small>
 
         </div>
 
-    </section>
+    </div>
 
 
-    <!-- Footer -->
+    <div class="quote">
 
-    <footer>
+        <span>“</span>
 
-        <h3>Modern Python Application</h3>
+        Automation is not just a good idea,
+        <br>
+        it's the future.
 
-        <p>
-            Python • FastAPI • Docker • GitHub Actions • Kubernetes
-        </p>
+        <small>
+            — Venu Gopala Reddy Eppala
+        </small>
 
-        <p class="footer-text">
-            Learn • Automate • Deploy
-        </p>
+    </div>
 
-    </footer>
+
+    <div class="build">
+
+        <h3>Build Status</h3>
+
+        <strong>✓ All systems operational</strong>
+
+    </div>
+
+</footer>
 
 </body>
-
 </html>
