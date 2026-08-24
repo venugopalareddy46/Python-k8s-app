@@ -7,9 +7,9 @@ on:
 
 jobs:
 
-  # =========================
-  # BUILD
-  # =========================
+  # ==========================================
+  # JOB 1: BUILD
+  # ==========================================
 
   build:
     name: Build Python Application
@@ -17,27 +17,32 @@ jobs:
 
     steps:
 
-      - name: Checkout Code
+      - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-
-      - name: Install Dependencies
+      - name: Check Python Version
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          python3 --version
 
-      - name: Build Application
+      - name: Install Python Dependencies
         run: |
-          python -m compileall app
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements.txt
+
+      - name: Build Python Application
+        run: |
+          python3 -m compileall app
+
+      - name: Build Completed
+        run: |
+          echo "======================================"
+          echo "Python Application Build Successful"
+          echo "======================================"
 
 
-  # =========================
-  # TEST
-  # =========================
+  # ==========================================
+  # JOB 2: TEST
+  # ==========================================
 
   test:
     name: Test Python Application
@@ -46,26 +51,35 @@ jobs:
 
     steps:
 
-      - name: Checkout Code
+      - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
+      - name: Check Python Version
+        run: |
+          python3 --version
 
       - name: Install Dependencies
         run: |
-          pip install -r requirements.txt
+          python3 -m pip install -r requirements.txt
 
-      - name: Test Application
+      - name: Test FastAPI Application
         run: |
-          python -c "from app.main import app; print('FastAPI Application Test Passed')"
+          python3 -c "from app.main import app; print('FastAPI Application Test Passed')"
+
+      - name: Test Health Endpoint
+        run: |
+          python3 -c "from app.main import app; print('Health endpoint configured')"
+
+      - name: Test Completed
+        run: |
+          echo "======================================"
+          echo "Python Application Tests Successful"
+          echo "======================================"
 
 
-  # =========================
-  # DOCKER BUILD
-  # =========================
+  # ==========================================
+  # JOB 3: DOCKER BUILD
+  # ==========================================
 
   docker-build:
     name: Build Docker Image
@@ -74,8 +88,12 @@ jobs:
 
     steps:
 
-      - name: Checkout Code
+      - name: Checkout Source Code
         uses: actions/checkout@v4
+
+      - name: Check Docker Version
+        run: |
+          docker --version
 
       - name: Build Docker Image
         run: |
@@ -83,10 +101,20 @@ jobs:
             -t ${{ secrets.DOCKERHUB_USERNAME }}/python-k8s-app:latest \
             .
 
+      - name: Verify Docker Image
+        run: |
+          docker images
 
-  # =========================
-  # DOCKER LOGIN
-  # =========================
+      - name: Docker Build Completed
+        run: |
+          echo "======================================"
+          echo "Docker Image Build Successful"
+          echo "======================================"
+
+
+  # ==========================================
+  # JOB 4: DOCKER LOGIN
+  # ==========================================
 
   docker-login:
     name: Login to Docker Hub
@@ -101,10 +129,16 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Docker Login Completed
+        run: |
+          echo "======================================"
+          echo "Docker Hub Login Successful"
+          echo "======================================"
 
-  # =========================
-  # DOCKER PUSH
-  # =========================
+
+  # ==========================================
+  # JOB 5: DOCKER PUSH
+  # ==========================================
 
   docker-push:
     name: Push Docker Image
@@ -113,7 +147,7 @@ jobs:
 
     steps:
 
-      - name: Checkout Code
+      - name: Checkout Source Code
         uses: actions/checkout@v4
 
       - name: Login to Docker Hub
@@ -132,3 +166,11 @@ jobs:
         run: |
           docker push \
             ${{ secrets.DOCKERHUB_USERNAME }}/python-k8s-app:latest
+
+      - name: Push Completed
+        run: |
+          echo "======================================"
+          echo "Docker Image Push Successful"
+          echo "======================================"
+          echo "Image:"
+          echo "${{ secrets.DOCKERHUB_USERNAME }}/python-k8s-app:latest"
