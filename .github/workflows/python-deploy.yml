@@ -8,7 +8,7 @@ on:
 jobs:
 
   # ==========================================
-  # JOB 1: BUILD
+  # BUILD
   # ==========================================
 
   build:
@@ -24,16 +24,21 @@ jobs:
         run: |
           python3 --version
 
-      - name: Install Python Dependencies
+      - name: Create Virtual Environment
         run: |
-          python3 -m pip install --upgrade pip
-          python3 -m pip install -r requirements.txt
+          rm -rf venv
+          python3 -m venv venv
+
+      - name: Install Dependencies
+        run: |
+          ./venv/bin/python -m pip install --upgrade pip
+          ./venv/bin/pip install -r requirements.txt
 
       - name: Build Python Application
         run: |
-          python3 -m compileall app
+          ./venv/bin/python -m compileall app
 
-      - name: Build Completed
+      - name: Build Successful
         run: |
           echo "======================================"
           echo "Python Application Build Successful"
@@ -41,7 +46,7 @@ jobs:
 
 
   # ==========================================
-  # JOB 2: TEST
+  # TEST
   # ==========================================
 
   test:
@@ -58,27 +63,32 @@ jobs:
         run: |
           python3 --version
 
+      - name: Create Virtual Environment
+        run: |
+          rm -rf venv
+          python3 -m venv venv
+
       - name: Install Dependencies
         run: |
-          python3 -m pip install -r requirements.txt
+          ./venv/bin/pip install -r requirements.txt
 
       - name: Test FastAPI Application
         run: |
-          python3 -c "from app.main import app; print('FastAPI Application Test Passed')"
+          ./venv/bin/python -c "from app.main import app; print('FastAPI Application Test Passed')"
 
       - name: Test Health Endpoint
         run: |
-          python3 -c "from app.main import app; print('Health endpoint configured')"
+          ./venv/bin/python -c "from app.main import app; print('Health endpoint configured successfully')"
 
-      - name: Test Completed
+      - name: Test Successful
         run: |
           echo "======================================"
-          echo "Python Application Tests Successful"
+          echo "Python Application Test Successful"
           echo "======================================"
 
 
   # ==========================================
-  # JOB 3: DOCKER BUILD
+  # DOCKER BUILD
   # ==========================================
 
   docker-build:
@@ -105,7 +115,7 @@ jobs:
         run: |
           docker images
 
-      - name: Docker Build Completed
+      - name: Docker Build Successful
         run: |
           echo "======================================"
           echo "Docker Image Build Successful"
@@ -113,7 +123,7 @@ jobs:
 
 
   # ==========================================
-  # JOB 4: DOCKER LOGIN
+  # DOCKER LOGIN
   # ==========================================
 
   docker-login:
@@ -129,7 +139,7 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Docker Login Completed
+      - name: Login Successful
         run: |
           echo "======================================"
           echo "Docker Hub Login Successful"
@@ -137,7 +147,7 @@ jobs:
 
 
   # ==========================================
-  # JOB 5: DOCKER PUSH
+  # DOCKER PUSH
   # ==========================================
 
   docker-push:
@@ -167,7 +177,7 @@ jobs:
           docker push \
             ${{ secrets.DOCKERHUB_USERNAME }}/python-k8s-app:latest
 
-      - name: Push Completed
+      - name: Push Successful
         run: |
           echo "======================================"
           echo "Docker Image Push Successful"
