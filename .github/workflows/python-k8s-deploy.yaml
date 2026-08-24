@@ -9,7 +9,12 @@ on:
     branches:
       - prod
 
+
 jobs:
+
+  # ==================================================
+  # BUILD AND TEST
+  # ==================================================
 
   build-and-test:
     name: Build and Test Python Application
@@ -38,6 +43,16 @@ jobs:
         run: |
           python -c "from app.main import app; print('FastAPI application loaded successfully')"
 
+      - name: Build and Test Success
+        run: |
+          echo "======================================"
+          echo "BUILD AND TEST SUCCESSFUL"
+          echo "======================================"
+
+
+  # ==================================================
+  # DOCKER BUILD AND PUSH
+  # ==================================================
 
   docker:
     name: Build and Push Docker Image
@@ -64,9 +79,24 @@ jobs:
 
       - name: Push Docker image
         run: |
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/python-k8s-app:latest
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/python-k8s-app:${{ github.sha }}
+          docker push \
+            ${{ secrets.DOCKERHUB_USERNAME }}/python-k8s-app:latest
 
+          docker push \
+            ${{ secrets.DOCKERHUB_USERNAME }}/python-k8s-app:${{ github.sha }}
+
+      - name: Docker Success
+        run: |
+          echo "======================================"
+          echo "DOCKER IMAGE PUSHED SUCCESSFULLY"
+          echo "======================================"
+          echo "Image:"
+          echo "${{ secrets.DOCKERHUB_USERNAME }}/python-k8s-app:${{ github.sha }}"
+
+
+  # ==================================================
+  # KUBERNETES DEPLOYMENT
+  # ==================================================
 
   deploy:
     name: Deploy to Kubernetes
@@ -80,6 +110,10 @@ jobs:
 
       - name: Check Kubernetes cluster
         run: |
+          echo "======================================"
+          echo "KUBERNETES CLUSTER"
+          echo "======================================"
+
           kubectl get nodes
 
       - name: Deploy application
@@ -94,10 +128,91 @@ jobs:
 
       - name: Wait for deployment
         run: |
-          kubectl rollout status deployment/python-k8s-app
+          kubectl rollout status deployment/python-k8s-app --timeout=120s
 
       - name: Verify deployment
         run: |
-          kubectl get pods
+          echo "======================================"
+          echo "PODS"
+          echo "======================================"
+
+          kubectl get pods -o wide
+
+          echo "======================================"
+          echo "DEPLOYMENT"
+          echo "======================================"
+
           kubectl get deployments
+
+          echo "======================================"
+          echo "SERVICE"
+          echo "======================================"
+
           kubectl get services
+
+
+      # ==================================================
+      # GET APPLICATION URL
+      # ==================================================
+
+      - name: Get Application URL
+        run: |
+
+          NODE_PORT=$(kubectl get service python-k8s-app \
+            -o jsonpath='{.spec.ports[0].nodePort}')
+
+          PUBLIC_IP=$(curl -s http://checkip.amazonaws.com)
+
+          echo ""
+          echo "=============================================="
+          echo "       PYTHON APPLICATION DEPLOYED"
+          echo "=============================================="
+          echo ""
+          echo "Status      : RUNNING"
+          echo "Public IP   : $PUBLIC_IP"
+          echo "NodePort    : $NODE_PORT"
+          echo ""
+          echo "Application URL:"
+          echo "http://${PUBLIC_IP}:${NODE_PORT}"
+          echo ""
+          echo "=============================================="
+
+
+      # ==================================================
+      # GITHUB ACTIONS SUMMARY
+      # ==================================================
+
+      - name: Show Application URL in Summary
+        run: |
+
+          NODE_PORT=$(kubectl get service python-k8s-app \
+            -o jsonpath='{.spec.ports[0].nodePort}')
+
+          PUBLIC_IP=$(curl -s http://checkip.amazonaws.com)
+
+          echo "# 🚀 Python Application Deployed" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          echo "## Application Status" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          echo "🟢 **Status:** Running" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          echo "## 🌐 Application URL" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          echo "[**Open Python Application →**](http://${PUBLIC_IP}:${NODE_PORT})" >> $GITHUB_STEP_SUMMARY
+
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          echo "## Kubernetes Details" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          echo "| Item | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|---|---|" >> $GITHUB_STEP_SUMMARY
+          echo "| Public IP | ${PUBLIC_IP} |" >> $GITHUB_STEP_SUMMARY
+          echo "| NodePort | ${NODE_PORT} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Application | python-k8s-app |" >> $GITHUB_STEP_SUMMARY
+          echo "| Replicas | 2 |" >> $GITHUB_STEP_SUMMARY
+          echo "| Status | Running |" >> $GITHUB_STEP_SUMMARY
