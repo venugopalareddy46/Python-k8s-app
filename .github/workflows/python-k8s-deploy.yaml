@@ -3,7 +3,7 @@ name: Python CI/CD
 on:
   push:
     branches:
-      - main
+      - prod
 
   pull_request:
     branches:
